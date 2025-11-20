@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Request;
-
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
 
 class UserController extends Controller
 {
@@ -14,7 +15,7 @@ class UserController extends Controller
      */
     public function index(){
 
-    $users = User::all();
+    $users = User::where('id', Auth::user()->id)->get();
     
     return view('user.index', compact('users'));
     }
@@ -30,10 +31,10 @@ class UserController extends Controller
 
 
 
-  public function tasksByUser()
+  public function postsByUser()
 {
     $users = User::with('posts')->get(); // récupère chaque user avec ses posts
-    return view('users.posts', compact('posts'));
+    return view('perso', compact('post'));
 }
 
 
@@ -52,7 +53,9 @@ class UserController extends Controller
             'email' => 'required',
             'password' => 'required',
         ]);
+        $validated['user.id']=Auth::id();
 
+        
         // Enregistrer le post en base de données
         User::create($validated);
 
@@ -73,24 +76,31 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        
+    $user =User::findOrFail($id);
+    
+    return view('user.edit', compact('user'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function update(Request $request, User $id)
+     {
+        $user = User::find($id);
+       User::where('id', 8)->update(['name','email','contenu']);
+      
+        return redirect()->route('user')->with('success', 'Tâche mise à jour !');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(User $user)
     {
-        //
+       $user->delete();
+       return redirect()->route('user')->whith('success', 'post mis à jour');
     }
 }

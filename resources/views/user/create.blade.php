@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajouter un Post</title>
+@extends('layouts.app')
+
+@section('content')
+    <title>Ajouter un utilisateur</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -51,30 +49,30 @@
     </style>
 </head>
 <body>
-    <h1>Ajouter un post</h1>
+    <h1>Ajouter un utilisateur</h1>
     
-    <form action="{{route('posts.store')}}" method="POST">
+    <form action="{{route('users.store')}}" method="POST">
         <!-- TODO: Ajouter un token CSRF -->
         @csrf
        
 
         
-        <label for="title">Titre</label>
-        <input type="text" id="title" name="title" placeholder="Entrez le titre">
+        <label for="name">NOM</label>
+        <input type="text" id="name" name="name" placeholder="Entrez le nom">
         
-        <!-- TODO: Ajouter un input pour l'auteur -->
-        <label for="author">Auteur</label>
-         <input type="text" id="author" name="author" placeholder="Entrez le nom de l'auteur">
+        <!-- TODO: Ajouter un input pour l'email -->
+        <label for="email">Email</label>
+         <input type="text" id="email" name="email" placeholder="Entrez l'adresse email">
 
          
         <!-- TODO: Ajouter un textarea pour le contenu -->
-        <label for="content">Contenu</label>
-        <textarea name="content" id="content" cols="30" rows="10" placeholder="Entrez le contenu"></textarea>
+        <label for="role">Rôle</label>
+        <input type="text" id="role" name="role" placeholder="Entrez le rôle">
 
         <button type="submit">Ajouter</button>
     </form>
     
-    <a href="{{route('post.index')}}">Retour à la liste</a>
+    <a href="{{route('user.index')}}">Retour à la liste</a>
     
 </body>
 </html>

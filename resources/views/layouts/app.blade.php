@@ -1,36 +1,75 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <title>{{ config('app.name', 'Mon Blog Laravel') }}</title>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+    <!-- Intégration de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+    <!-- Scripts Laravel (vite) -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="/" class="text-xl font-bold">{{ config('app.name', 'Mon Blog') }}</a>
+                
+                <!-- Liens de navigation -->
+                <div class="flex space-x-4">
+                    <a href="/dashboard" class="hover:bg-blue-700 px-3 py-2 rounded transition duration-200">
+                        Dashboard
+                    </a>
+                    <a href="/admin" class="hover:bg-blue-700 px-3 py-2 rounded transition duration-200">
+                        Espace Administrateur
+                    </a>
+                    <a href="/users" class="hover:bg-blue-700 px-3 py-2 rounded transition duration-200">
+                       Utilisateurs
+                    </a>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                    <!-- 🔑 Auth links -->
+                    @guest
+                        <a href="{{ route('login') }}" class="hover:bg-blue-700 px-3 py-2 rounded transition duration-200">
+                            Connexion
+                        </a>
+                        <a href="{{ route('register') }}" class="hover:bg-blue-700 px-3 py-2 rounded transition duration-200">
+                            Inscription
+                        </a>
+                    @else
+                        <span class="px-3">{{ Auth::user()->name }}</span>
+                        <a href="{{ route('logout') }}"
+                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                           class="hover:bg-blue-700 px-3 py-2 rounded transition duration-200">
+                            Déconnexion
+                        </a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                            @csrf
+                        </form>
+                    @endguest
+                </div>
+            </div>
         </div>
-    </body>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="container mx-auto px-4 py-8">
+        @yield('content')   {{-- pour les vues classiques --}}
+        {{ $slot ?? '' }}   {{-- pour Breeze/Jetstream --}}
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; {{ date('Y') }} Mon Blog Laravel. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
 </html>

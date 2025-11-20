@@ -29,13 +29,6 @@ public function posts(): BelongsTo
     return $this->belongsTo(Post::class);
 }
 
-
-
-
-
-
-
-
 }
 
 
